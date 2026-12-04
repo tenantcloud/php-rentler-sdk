@@ -70,11 +70,19 @@ class ListingsApiImpl implements ListingsApi
 
 	public function get(int $listingId): ListingDTO
 	{
-		$jsonResponse = $this->httpClient->get($this->entityUrl($listingId));
+		try {
+			$jsonResponse = $this->httpClient->get($this->entityUrl($listingId));
 
-		$response = psr_response_to_json($jsonResponse);
+			$response = psr_response_to_json($jsonResponse);
 
-		return ListingDTO::from($response);
+			return ListingDTO::from($response);
+		} catch (RequestException $exception) {
+			if ($exception->getCode() === Response::HTTP_NOT_FOUND) {
+				throw new Missing404Exception('Listing does not exist.');
+			}
+
+			throw $exception;
+		}
 	}
 
 	public function create(ListingDTO $listing): ListingDTO

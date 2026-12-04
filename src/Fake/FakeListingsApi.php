@@ -437,6 +437,10 @@ class FakeListingsApi implements ListingsApi
 
 	public function get(int $listingId): ListingDTO
 	{
+		if ($listingId === self::NOT_EXISTING_LISTING_ID) {
+			throw new Missing404Exception('Listing does not exists.');
+		}
+
 		/* @var ListingDTO $item */
 		return Arr::first(
 			$this->fakeItems(),
