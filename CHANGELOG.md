@@ -1,3 +1,10 @@
+## [3.0.3](https://github.com/tenantcloud/php-rentler-sdk/compare/v3.0.2...v3.0.3) (2026-12-04)
+
+
+### Bug Fixes
+
+* Throw Missing404Exception from listings get() on 404 ([48e81d1](https://github.com/tenantcloud/php-rentler-sdk/commit/48e81d19cb7c32fb9c31648a8ee934446d5b0b19))
+
 ## [3.0.2](https://github.com/tenantcloud/php-rentler-sdk/compare/v3.0.1...v3.0.2) (2025-09-30)
 
 
